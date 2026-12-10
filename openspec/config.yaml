@@ -1,0 +1,26 @@
+schema: spec-driven
+context: |
+  Proyecto en español: portal de citas online para adultos con psicólogos.
+  Arquitectura inicial: React/TypeScript/Vite y backend Java/Spring Boot modular;
+  PostgreSQL/Flyway para persistencia. El producto se empaqueta en una imagen Docker
+  y se despliega localmente en Rancher Desktop/Kubernetes. PostgreSQL va aparte.
+  Las integraciones externas deben usar interfaces/adaptadores para permitir DUMMY
+  y proveedor real, incluso coexistiendo por configuración. Mantener el alcance MVP
+  pequeño y no convertir el backend en microservicios.
+  No inventar reglas de negocio ni endpoints: señalar lo que falte y proponerlo
+  como decisión pendiente. Escribir los artefactos en español.
+rules:
+  proposal:
+    - Indicar objetivo, alcance incluido y excluido, y dependencias con etapas futuras.
+  specs:
+    - Escribir requisitos observables con escenarios verificables; separar comportamiento DUMMY del real.
+  design:
+    - Preferir la solución más simple compatible con la arquitectura modular existente.
+  tasks:
+    - Dividir el trabajo en tareas pequeñas y ordenadas; indicar archivos o módulos afectados y cómo verificar cada tarea.
+operations:
+  apply:
+    guidance:
+      - Leer la propuesta, especificaciones, diseño y tareas antes de cambiar código.
+      - Marcar una tarea como completada solo después de implementar y verificarla.
+      - Si una decisión de producto no está definida, detener esa tarea y registrar la pregunta en el cambio.
